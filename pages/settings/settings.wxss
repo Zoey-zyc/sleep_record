@@ -1,0 +1,173 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 30rpx;
+  padding-bottom: 150rpx;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30rpx;
+  background-color: white;
+  border-radius: 50rpx;
+  padding: 10rpx;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1);
+}
+
+.tab {
+  flex: 1;
+  padding: 20rpx 40rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #7f8c8d;
+  border-radius: 40rpx;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  background-color: #3498db;
+  color: white;
+  font-weight: bold;
+}
+
+.tab-content {
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 15rpx;
+}
+
+.tip {
+  font-size: 24rpx;
+  color: #95a5a6;
+  margin-bottom: 25rpx;
+}
+
+.interval-card {
+  background-color: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin-bottom: 25rpx;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1);
+}
+
+.interval-header {
+  padding: 25rpx 30rpx;
+}
+
+.interval-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.interval-body {
+  padding: 25rpx 30rpx;
+}
+
+.form-row {
+  margin-bottom: 20rpx;
+}
+
+.label {
+  display: block;
+  font-size: 26rpx;
+  color: #34495e;
+  margin-bottom: 12rpx;
+}
+
+.input {
+  width: 100%;
+  padding: 20rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 10rpx;
+  font-size: 30rpx;
+  background-color: #f9f9f9;
+}
+
+.color-picker {
+  display: flex;
+  align-items: center;
+  padding: 15rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 10rpx;
+  background-color: #f9f9f9;
+}
+
+.color-preview {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 10rpx;
+  margin-right: 15rpx;
+  border: 2rpx solid #ddd;
+}
+
+.color-picker text {
+  font-size: 26rpx;
+  color: #7f8c8d;
+}
+
+.save-btn {
+  background-color: #27ae60;
+  color: white;
+  padding: 28rpx;
+  border-radius: 15rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-top: 30rpx;
+  box-shadow: 0 4rpx 15rpx rgba(39, 174, 96, 0.3);
+}
+
+.back-btn {
+  background-color: #3498db;
+  color: white;
+  padding: 25rpx;
+  border-radius: 15rpx;
+  text-align: center;
+  font-size: 28rpx;
+  margin-top: 20rpx;
+}
+
+.color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  align-items: center;
+}
+
+.color-swatch {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 10rpx;
+  border: 4rpx solid transparent;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.color-swatch.active {
+  border-color: #2c3e50;
+  transform: scale(1.1);
+}
+
+.color-hex {
+  width: 180rpx !important;
+  margin-left: 20rpx;
+}

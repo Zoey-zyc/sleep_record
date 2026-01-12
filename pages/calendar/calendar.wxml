@@ -1,0 +1,115 @@
+<view class="container">
+  <view class="mode-switch">
+    <view 
+      class="mode-btn {{recordType === 'A' ? 'active' : ''}}" 
+      bindtap="switchMode" 
+      data-mode="A"
+    >
+      入睡时间
+    </view>
+    <view 
+      class="mode-btn {{recordType === 'B' ? 'active' : ''}}" 
+      bindtap="switchMode" 
+      data-mode="B"
+    >
+      睡眠时长
+    </view>
+  </view>
+  
+  <view class="mode-desc">
+    <text wx:if="{{recordType === 'A'}}">点击日期记录当晚入睡时间</text>
+    <text wx:if="{{recordType === 'B'}}">点击日期记录当晚睡眠时长</text>
+  </view>
+  
+  <view class="calendar-header">
+    <view class="nav-btn" bindtap="prevMonth">‹</view>
+    <view class="month-title">{{currentMonth}}</view>
+    <view class="nav-btn" bindtap="nextMonth">›</view>
+  </view>
+  
+  <view class="weekdays">
+    <view class="weekday" wx:for="{{weekdays}}" wx:key="index">{{item}}</view>
+  </view>
+  
+  <view class="calendar-grid">
+    <view 
+      class="day {{item.isCurrentMonth ? '' : 'other-month'}}" 
+      wx:for="{{calendarDays}}" 
+      wx:key="index"
+      style="background-color: {{item.color}}; color: {{item.textColor}};"
+      bindtap="onDayTap"
+      data-date="{{item.dateStr}}"
+    >
+      <view class="day-number">{{item.day}}</view>
+      <view class="sleep-value" wx:if="{{item.value !== null}}">
+        {{item.displayValue}}
+      </view>
+    </view>
+  </view>
+  
+  <view class="legend">
+    <view class="legend-item">
+      <view class="legend-color" style="background-color: {{currentIntervals[1].color}};"></view>
+      <text>1区间 ({{currentIntervals[1].min}}-{{currentIntervals[1].max}}{{recordType === 'A' ? '点' : '小时'}})</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-color" style="background-color: {{currentIntervals[2].color}};"></view>
+      <text>2区间 ({{currentIntervals[2].min}}-{{currentIntervals[2].max}}{{recordType === 'A' ? '点' : '小时'}})</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-color" style="background-color: {{currentIntervals[3].color}};"></view>
+      <text>3区间 ({{recordType === 'A' ? '其他时间' : '其他时长'}})</text>
+    </view>
+  </view>
+  
+  <view class="settings-btn" bindtap="goToSettings">设置</view>
+</view>
+
+<!-- 弹窗 -->
+<view class="modal" wx:if="{{showModal}}">
+  <view class="modal-mask" bindtap="closeModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">{{recordType === 'A' ? '记录入睡时间' : '记录睡眠时长'}}</text>
+      <view class="modal-close" bindtap="closeModal">×</view>
+    </view>
+    <view class="modal-body">
+      <view class="selected-date">{{selectedDate}}</view>
+      
+      <view class="form-item" wx:if="{{recordType === 'A'}}">
+        <text class="label">入睡时间（如 21:30）</text>
+        <input 
+          class="input" 
+          type="text" 
+          placeholder="21:30" 
+          bindinput="onBedTimeInput"
+          value="{{inputValue}}"
+        />
+      </view>
+      
+      <view class="form-item" wx:if="{{recordType === 'B'}}">
+        <text class="label">睡眠时长（小时）</text>
+        <input 
+          class="input" 
+          type="digit" 
+          placeholder="请输入睡眠时长" 
+          bindinput="onValueInput"
+          value="{{inputValue}}"
+        />
+      </view>
+      
+      <view class="quick-input" wx:if="{{recordType === 'A'}}">
+        <view class="quick-btn" bindtap="setQuickValue" data-value="21">21点</view>
+        <view class="quick-btn" bindtap="setQuickValue" data-value="22">22点</view>
+        <view class="quick-btn" bindtap="setQuickValue" data-value="23">23点</view>
+        <view class="quick-btn" bindtap="setQuickValue" data-value="0">0点</view>
+        <view class="quick-btn" bindtap="setQuickValue" data-value="1">1点</view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <view class="btn btn-delete" bindtap="deleteRecord" wx:if="{{inputValue !== null}}">删除</view>
+      <view class="btn btn-cancel" bindtap="closeModal">取消</view>
+      <view class="btn btn-confirm" bindtap="saveRecord">保存</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,388 @@
+<view class="container">
+  <view class="page-title">区间设置</view>
+  
+  <view class="tabs">
+    <view 
+      class="tab {{activeTab === 'bedTime' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="bedTime"
+    >
+      入睡时间
+    </view>
+    <view 
+      class="tab {{activeTab === 'duration' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="duration"
+    >
+      睡眠时长
+    </view>
+  </view>
+  
+  <view class="tab-content" wx:if="{{activeTab === 'bedTime'}}">
+    <view class="section-title">入睡时间区间设置</view>
+    <view class="tip">设置每天熄灯入睡的时间范围，格式：21:30</view>
+    
+    <view class="interval-card">
+      <view class="interval-header" style="background-color: {{intervals.bedTime[1].color}};">
+        <text class="interval-title">1区间（早睡）</text>
+      </view>
+      <view class="interval-body">
+        <view class="form-row">
+          <text class="label">开始时间</text>
+          <input 
+            class="input" 
+            type="text" 
+            placeholder="21:00" 
+            data-type="bedTime" 
+            data-id="1" 
+            data-field="min"
+            bindinput="onBedTimeInput"
+            value="{{formatHoursToTime(intervals.bedTime[1].min)}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">结束时间</text>
+          <input 
+            class="input" 
+            type="text" 
+            placeholder="23:00" 
+            data-type="bedTime" 
+            data-id="1" 
+            data-field="max"
+            bindinput="onBedTimeInput"
+            value="{{formatHoursToTime(intervals.bedTime[1].max)}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">颜色</text>
+          <view class="color-row">
+            <view 
+              class="color-swatch {{intervals.bedTime[1].color === color ? 'active' : ''}}" 
+              wx:for="{{colorOptions}}" 
+              wx:for-item="color" 
+              wx:key="*this"
+              style="background-color: {{color}};"
+              bindtap="selectColor"
+              data-type="bedTime"
+              data-id="1"
+              data-color="{{color}}"
+            ></view>
+            <input 
+              class="input color-hex" 
+              type="text" 
+              placeholder="#颜色值" 
+              data-type="bedTime" 
+              data-id="1"
+              bindinput="onColorInput"
+              value="{{intervals.bedTime[1].color}}"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="interval-card">
+      <view class="interval-header" style="background-color: {{intervals.bedTime[2].color}};">
+        <text class="interval-title">2区间（适中）</text>
+      </view>
+      <view class="interval-body">
+        <view class="form-row">
+          <text class="label">开始时间</text>
+          <input 
+            class="input" 
+            type="text" 
+            placeholder="23:00" 
+            data-type="bedTime" 
+            data-id="2" 
+            data-field="min"
+            bindinput="onBedTimeInput"
+            value="{{formatHoursToTime(intervals.bedTime[2].min)}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">结束时间</text>
+          <input 
+            class="input" 
+            type="text" 
+            placeholder="24:00" 
+            data-type="bedTime" 
+            data-id="2" 
+            data-field="max"
+            bindinput="onBedTimeInput"
+            value="{{formatHoursToTime(intervals.bedTime[2].max)}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">颜色</text>
+          <view class="color-row">
+            <view 
+              class="color-swatch {{intervals.bedTime[2].color === color ? 'active' : ''}}" 
+              wx:for="{{colorOptions}}" 
+              wx:for-item="color" 
+              wx:key="*this"
+              style="background-color: {{color}};"
+              bindtap="selectColor"
+              data-type="bedTime"
+              data-id="2"
+              data-color="{{color}}"
+            ></view>
+            <input 
+              class="input color-hex" 
+              type="text" 
+              placeholder="#颜色值" 
+              data-type="bedTime" 
+              data-id="2"
+              bindinput="onColorInput"
+              value="{{intervals.bedTime[2].color}}"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="interval-card">
+      <view class="interval-header" style="background-color: {{intervals.bedTime[3].color}};">
+        <text class="interval-title">3区间（熬夜）</text>
+      </view>
+      <view class="interval-body">
+        <view class="form-row">
+          <text class="label">开始时间</text>
+          <input 
+            class="input" 
+            type="text" 
+            placeholder="0:00" 
+            data-type="bedTime" 
+            data-id="3" 
+            data-field="min"
+            bindinput="onBedTimeInput"
+            value="{{formatHoursToTime(intervals.bedTime[3].min)}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">结束时间</text>
+          <input 
+            class="input" 
+            type="text" 
+            placeholder="6:00" 
+            data-type="bedTime" 
+            data-id="3" 
+            data-field="max"
+            bindinput="onBedTimeInput"
+            value="{{formatHoursToTime(intervals.bedTime[3].max)}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">颜色</text>
+          <view class="color-row">
+            <view 
+              class="color-swatch {{intervals.bedTime[3].color === color ? 'active' : ''}}" 
+              wx:for="{{colorOptions}}" 
+              wx:for-item="color" 
+              wx:key="*this"
+              style="background-color: {{color}};"
+              bindtap="selectColor"
+              data-type="bedTime"
+              data-id="3"
+              data-color="{{color}}"
+            ></view>
+            <input 
+              class="input color-hex" 
+              type="text" 
+              placeholder="#颜色值" 
+              data-type="bedTime" 
+              data-id="3"
+              bindinput="onColorInput"
+              value="{{intervals.bedTime[3].color}}"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="tab-content" wx:if="{{activeTab === 'duration'}}">
+    <view class="section-title">睡眠时长区间设置</view>
+    <view class="tip">设置每天睡眠时长对应的区间</view>
+    
+    <view class="interval-card">
+      <view class="interval-header" style="background-color: {{intervals.duration[1].color}};">
+        <text class="interval-title">1区间（充足）</text>
+      </view>
+      <view class="interval-body">
+        <view class="form-row">
+          <text class="label">最小值（小时）</text>
+          <input 
+            class="input" 
+            type="digit" 
+            placeholder="7" 
+            data-type="duration" 
+            data-id="1" 
+            data-field="min"
+            bindinput="onInputChange"
+            value="{{intervals.duration[1].min}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">最大值（小时）</text>
+          <input 
+            class="input" 
+            type="digit" 
+            placeholder="9" 
+            data-type="duration" 
+            data-id="1" 
+            data-field="max"
+            bindinput="onInputChange"
+            value="{{intervals.duration[1].max}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">颜色</text>
+          <view class="color-row">
+            <view 
+              class="color-swatch {{intervals.duration[1].color === color ? 'active' : ''}}" 
+              wx:for="{{colorOptions}}" 
+              wx:for-item="color" 
+              wx:key="*this"
+              style="background-color: {{color}};"
+              bindtap="selectColor"
+              data-type="duration"
+              data-id="1"
+              data-color="{{color}}"
+            ></view>
+            <input 
+              class="input color-hex" 
+              type="text" 
+              placeholder="#颜色值" 
+              data-type="duration" 
+              data-id="1"
+              bindinput="onColorInput"
+              value="{{intervals.duration[1].color}}"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="interval-card">
+      <view class="interval-header" style="background-color: {{intervals.duration[2].color}};">
+        <text class="interval-title">2区间（一般）</text>
+      </view>
+      <view class="interval-body">
+        <view class="form-row">
+          <text class="label">最小值（小时）</text>
+          <input 
+            class="input" 
+            type="digit" 
+            placeholder="6" 
+            data-type="duration" 
+            data-id="2" 
+            data-field="min"
+            bindinput="onInputChange"
+            value="{{intervals.duration[2].min}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">最大值（小时）</text>
+          <input 
+            class="input" 
+            type="digit" 
+            placeholder="10" 
+            data-type="duration" 
+            data-id="2" 
+            data-field="max"
+            bindinput="onInputChange"
+            value="{{intervals.duration[2].max}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">颜色</text>
+          <view class="color-row">
+            <view 
+              class="color-swatch {{intervals.duration[2].color === color ? 'active' : ''}}" 
+              wx:for="{{colorOptions}}" 
+              wx:for-item="color" 
+              wx:key="*this"
+              style="background-color: {{color}};"
+              bindtap="selectColor"
+              data-type="duration"
+              data-id="2"
+              data-color="{{color}}"
+            ></view>
+            <input 
+              class="input color-hex" 
+              type="text" 
+              placeholder="#颜色值" 
+              data-type="duration" 
+              data-id="2"
+              bindinput="onColorInput"
+              value="{{intervals.duration[2].color}}"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="interval-card">
+      <view class="interval-header" style="background-color: {{intervals.duration[3].color}};">
+        <text class="interval-title">3区间（不足）</text>
+      </view>
+      <view class="interval-body">
+        <view class="form-row">
+          <text class="label">最小值（小时）</text>
+          <input 
+            class="input" 
+            type="digit" 
+            placeholder="0" 
+            data-type="duration" 
+            data-id="3" 
+            data-field="min"
+            bindinput="onInputChange"
+            value="{{intervals.duration[3].min}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">最大值（小时）</text>
+          <input 
+            class="input" 
+            type="digit" 
+            placeholder="24" 
+            data-type="duration" 
+            data-id="3" 
+            data-field="max"
+            bindinput="onInputChange"
+            value="{{intervals.duration[3].max}}"
+          />
+        </view>
+        <view class="form-row">
+          <text class="label">颜色</text>
+          <view class="color-row">
+            <view 
+              class="color-swatch {{intervals.duration[3].color === color ? 'active' : ''}}" 
+              wx:for="{{colorOptions}}" 
+              wx:for-item="color" 
+              wx:key="*this"
+              style="background-color: {{color}};"
+              bindtap="selectColor"
+              data-type="duration"
+              data-id="3"
+              data-color="{{color}}"
+            ></view>
+            <input 
+              class="input color-hex" 
+              type="text" 
+              placeholder="#颜色值" 
+              data-type="duration" 
+              data-id="3"
+              bindinput="onColorInput"
+              value="{{intervals.duration[3].color}}"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="save-btn" bindtap="saveSettings">保存设置</view>
+  
+  <view class="back-btn" bindtap="goBack">返回日历</view>
+</view>
